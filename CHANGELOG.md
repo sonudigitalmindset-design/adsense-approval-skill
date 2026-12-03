@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.13.1 — 3 December 2026
+
+- Twelve animated feature cards in `assets/features/`,
+  one per skill feature: Learn the Rules, Audit Before
+  Applying, P1–P10 Fix Plan, Apply in the Right Order,
+  Fix a Rejection, Keep the Account Safe, Ad Formats
+  and Placement, Optimization and Experiments,
+  Verification and Payments, India Publishers Guide,
+  Scam Protection, and AdMob Guide. Clean light cards
+  in the banner's stone-and-orange language with gentle
+  CSS animation inside the SVG (draw-in checks, a
+  scanning magnifier, sequencing P1–P10 dots, growing
+  bars, a pulsing shield). Base states stay fully
+  visible where animation does not run, so no card
+  depends on motion to be read. The README gains a
+  two-column Features section embedding all twelve.
+  Assets and README only; no rule, check, or script
+  changed.
+
 ## 1.13.0 — 3 December 2026
 
 - New `references/44-p1-p10-low-value-content-fix-plan.md`:
