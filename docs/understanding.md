@@ -22,15 +22,15 @@ most misunderstandings.
 
 - **Publisher Policies.** Prohibited content and behaviour.
   Break these and the site cannot carry ads at all. Read
-  [`references/03-publisher-policies.md`](../references/03-publisher-policies.md).
+  [`references/publisher-policies.md`](../references/publisher-policies.md).
 - **Publisher Restrictions.** Restricted content that can
   carry ads but gets less demand and less revenue. Read
-  [`references/04-publisher-restrictions.md`](../references/04-publisher-restrictions.md).
+  [`references/publisher-restrictions.md`](../references/publisher-restrictions.md).
 - **Program Policies.** The rules about ads, traffic, and
   behaviour: invalid traffic, click encouragement, traffic
   sources, placement, and privacy. These are the rules that
   close accounts. Read
-  [`references/05-program-policies-ads-traffic.md`](../references/05-program-policies-ads-traffic.md).
+  [`references/program-policies.md`](../references/program-policies.md).
 
 ## What Google officially requires
 
@@ -47,7 +47,7 @@ minimum post count, **no** minimum word count, **no**
 minimum traffic level, and **no** universal domain age rule.
 Any checklist that states one as a Google rule is inventing
 it. Read
-[`references/02-eligibility-and-application.md`](../references/02-eligibility-and-application.md).
+[`references/eligibility-and-application.md`](../references/eligibility-and-application.md).
 
 ## What the review looks at
 
@@ -61,11 +61,11 @@ on the whole site.
 
 What a script can check, what only a human can judge, and
 what no outsider can see at all is laid out in
-[`references/31-approval-check-matrix.md`](../references/31-approval-check-matrix.md).
+[`docs/check-catalog.md`](../docs/check-catalog.md).
 The signals a reviewer may weigh without Google ever
 publishing them as rules are collected, each labelled as
 inferred, in
-[`references/33-unpublished-review-signals.md`](../references/33-unpublished-review-signals.md).
+[`references/reviewer-signals.md`](../references/reviewer-signals.md).
 
 ## The myths that waste the most time
 
@@ -77,7 +77,7 @@ inferred, in
 - "AI content is banned." Google judges helpfulness and
   originality, not the tool used. Copied or low-value
   content fails whatever wrote it. Read
-  [`references/09-content-quality-guide.md`](../references/09-content-quality-guide.md).
+  [`references/content-quality.md`](../references/content-quality.md).
 - "A script can guarantee approval." No script can match
   the decision. A script checks the visible surface. The
   decision stays with Google.
@@ -90,15 +90,15 @@ early 2024, paying 80 percent after the buy-side fee, about
 for Search stayed at 51 percent. The payment threshold is
 US $100 or the local equivalent. The full history, with
 confirmed dates separated from reported ones, is in
-[`references/01-history-timeline.md`](../references/01-history-timeline.md),
+[`references/history.md`](../references/history.md),
 and the terms and payment detail is in
-[`references/06-terms-and-payments.md`](../references/06-terms-and-payments.md).
+[`references/payments.md`](../references/payments.md).
 
 ## Where to go next
 
 - [How to use this skill](usage.md): the workflows.
 - [Audit scripts](audit-scripts.md): check your own site.
 - [FAQ](faq.md): quick answers.
-- [`references/22-learning-paths.md`](../references/22-learning-paths.md):
+- [`references/learning-paths.md`](../references/learning-paths.md):
   the full zero-to-advanced reading path with a check at
   each level.

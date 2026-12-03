@@ -34,103 +34,99 @@ fits your situation.
 
 ## References: foundations
 
-- [`01-history-timeline.md`](../references/01-history-timeline.md):
+- [`history.md`](../references/history.md):
   AdSense history, 2003 to today, confirmed vs reported.
-- [`02-eligibility-and-application.md`](../references/02-eligibility-and-application.md):
+- [`eligibility-and-application.md`](../references/eligibility-and-application.md):
   the 4 official checks, myths, and application steps.
-- [`03-publisher-policies.md`](../references/03-publisher-policies.md):
+- [`publisher-policies.md`](../references/publisher-policies.md):
   prohibited content and behaviour (no ads).
-- [`04-publisher-restrictions.md`](../references/04-publisher-restrictions.md):
+- [`publisher-restrictions.md`](../references/publisher-restrictions.md):
   restricted content (fewer ads).
-- [`05-program-policies-ads-traffic.md`](../references/05-program-policies-ads-traffic.md):
+- [`program-policies.md`](../references/program-policies.md):
   invalid traffic, clicks, traffic, placement, privacy.
-- [`06-terms-and-payments.md`](../references/06-terms-and-payments.md):
-  terms, revenue share, verification, holds, terminations.
-- [`07-rejection-reasons-and-fixes.md`](../references/07-rejection-reasons-and-fixes.md):
+- [`payments.md`](../references/payments.md):
+  terms, revenue share, payment cycle, holds, tax forms,
+  final payments, and edge cases.
+- [`rejection-fixes.md`](../references/rejection-fixes.md):
   every common rejection reason and its fix plan.
-- [`08-pre-apply-checklist.md`](../references/08-pre-apply-checklist.md):
+- [`pre-apply-checklist.md`](../references/pre-apply-checklist.md):
   tick-box checklist before every application.
-- [`09-content-quality-guide.md`](../references/09-content-quality-guide.md):
+- [`content-quality.md`](../references/content-quality.md):
   originality, AI content, copyright, YMYL, trust.
-- [`10-glossary.md`](../references/10-glossary.md):
+- [`glossary.md`](../references/glossary.md):
   plain-language definitions with examples.
-- [`11-official-sources.md`](../references/11-official-sources.md):
+- [`official-sources.md`](../references/official-sources.md):
   every official link, with a verification habit.
 
 ## References: depth
 
-- [`12-mistakes-encyclopedia.md`](../references/12-mistakes-encyclopedia.md):
+- [`common-mistakes.md`](../references/common-mistakes.md):
   52 mistakes that get sites rejected or accounts closed.
-- [`13-ad-formats-and-placement.md`](../references/13-ad-formats-and-placement.md):
+- [`ad-formats.md`](../references/ad-formats.md):
   Auto ads, ad units, and placement rules.
-- [`14-optimization-and-revenue.md`](../references/14-optimization-and-revenue.md):
+- [`optimization.md`](../references/optimization.md):
   metrics, experiments, blocking controls, earnings levers.
-- [`15-policy-center-and-appeals.md`](../references/15-policy-center-and-appeals.md):
+- [`policy-center-and-appeals.md`](../references/policy-center-and-appeals.md):
   enforcement levels, fix workflow, invalid traffic appeal.
-- [`16-verification-and-payments-troubleshooting.md`](../references/16-verification-and-payments-troubleshooting.md):
-  identity, PIN, payment methods, tax info, holds.
-- [`17-youtube-and-other-products.md`](../references/17-youtube-and-other-products.md):
+- [`verification-and-payments.md`](../references/verification-and-payments.md):
+  identity, PIN, and payment-method troubleshooting.
+- [`youtube-and-other-products.md`](../references/youtube-and-other-products.md):
   YPP, AdSense for Search, AdMob, Ad Manager.
-- [`18-consent-and-privacy-deep-dive.md`](../references/18-consent-and-privacy-deep-dive.md):
+- [`consent-and-privacy.md`](../references/consent-and-privacy.md):
   certified CMP, Funding Choices, TCF, Consent Mode.
-- [`19-platform-setup-guides.md`](../references/19-platform-setup-guides.md):
+- [`platform-setup.md`](../references/platform-setup.md):
   WordPress, Blogger, static sites, ads.txt, sellers.json.
-- [`20-troubleshooting-index.md`](../references/20-troubleshooting-index.md):
+- [`troubleshooting.md`](../references/troubleshooting.md):
   25 symptoms with likely cause and first check.
-- [`21-traffic-and-seo-basics.md`](../references/21-traffic-and-seo-basics.md):
+- [`traffic-and-seo.md`](../references/traffic-and-seo.md):
   legitimate traffic, Search Console, durable growth.
-- [`22-learning-paths.md`](../references/22-learning-paths.md):
+- [`learning-paths.md`](../references/learning-paths.md):
   zero-to-advanced reading paths with checks, plus FAQ.
 
-## References: audits and hidden checks
+## References: audits and reviewer signals
 
-- [`23-approval-clone-audit.md`](../references/23-approval-clone-audit.md):
+- [`audit-method.md`](../references/audit-method.md):
   deep crawl method and its limits.
-- [`31-approval-check-matrix.md`](../references/31-approval-check-matrix.md):
-  automated, human-decided, and uncheckable checks.
-- [`32-hidden-deep-approval-checks.md`](../references/32-hidden-deep-approval-checks.md):
-  confirmed, suggested, and hidden review layers.
-- [`33-unpublished-review-signals.md`](../references/33-unpublished-review-signals.md):
-  inferred reviewer signals, each labelled.
-- [`34-supported-languages.md`](../references/34-supported-languages.md):
+- [`reviewer-signals.md`](../references/reviewer-signals.md):
+  what Google confirms, what rejection patterns suggest
+  (labelled inferred), and what stays hidden.
+- [`supported-languages.md`](../references/supported-languages.md):
   the official supported language list and its footnotes.
-- [`35-page-experience-and-core-web-vitals.md`](../references/35-page-experience-and-core-web-vitals.md):
+- [`page-experience.md`](../references/page-experience.md):
   Core Web Vitals thresholds and the page experience questions.
-- [`36-affiliate-content-and-disclosure.md`](../references/36-affiliate-content-and-disclosure.md):
+- [`affiliate-content.md`](../references/affiliate-content.md):
   thin affiliation, link qualification, and disclosure.
-- [`37-india-publishers-guide.md`](../references/37-india-publishers-guide.md):
+- [`india-guide.md`](../references/india-guide.md):
   India payments, tax forms, PIN, and DPDP consent basics.
-- [`38-wordpress-and-site-kit-setup.md`](../references/38-wordpress-and-site-kit-setup.md):
+- [`wordpress-setup.md`](../references/wordpress-setup.md):
   Site Kit setup, manual placement, caching pitfalls.
-- [`39-account-tools-after-approval.md`](../references/39-account-tools-after-approval.md):
+- [`account-tools.md`](../references/account-tools.md):
   Ad Review Center, blocking controls, reports basics.
-- [`40-eeat-and-author-trust.md`](../references/40-eeat-and-author-trust.md):
+- [`eeat-and-author-trust.md`](../references/eeat-and-author-trust.md):
   E-E-A-T as a Search framework, author trust signals.
-- [`41-ai-assisted-and-scaled-content.md`](../references/41-ai-assisted-and-scaled-content.md):
+- [`ai-content.md`](../references/ai-content.md):
   official AI stance, scaled content abuse, safe workflow.
-- [`42-publisher-scams-protection.md`](../references/42-publisher-scams-protection.md):
+- [`scams.md`](../references/scams.md):
   fake approval services, account sales, phishing.
-- [`43-admob-guide.md`](../references/43-admob-guide.md):
+- [`admob.md`](../references/admob.md):
   AdMob setup, mediation, app-ads.txt, families policy.
-- [`44-p1-p10-low-value-content-fix-plan.md`](../references/44-p1-p10-low-value-content-fix-plan.md):
+- [`low-value-content-fix-plan.md`](../references/low-value-content-fix-plan.md):
   the P1–P10 fix sequence for low-value-content rejections,
   with detection, fix standards, and live verification.
 
 ## References: advanced
 
-- [`24-ad-serving-limits-and-enforcement-levels.md`](../references/24-ad-serving-limits-and-enforcement-levels.md):
+- [`ad-serving-limits.md`](../references/ad-serving-limits.md):
   ad serving limits, limited ads, enforcement ladder.
-- [`25-invalid-traffic-defense.md`](../references/25-invalid-traffic-defense.md):
+- [`invalid-traffic.md`](../references/invalid-traffic.md):
   invalid traffic sources, prevention, signals, response.
-- [`26-advanced-reporting-and-experiments.md`](../references/26-advanced-reporting-and-experiments.md):
+- [`reporting-and-experiments.md`](../references/reporting-and-experiments.md):
   segmentation, experiments, blocking controls.
-- [`27-account-architecture-and-graduation.md`](../references/27-account-architecture-and-graduation.md):
+- [`account-structure.md`](../references/account-structure.md):
   one account rule, locked fields, multi-site, MCM.
-- [`28-payments-tax-and-edge-cases.md`](../references/28-payments-tax-and-edge-cases.md):
-  holds, tax forms, final payments, edge cases.
-- [`29-advanced-technical-implementation.md`](../references/29-advanced-technical-implementation.md):
+- [`technical-implementation.md`](../references/technical-implementation.md):
   ads.txt at scale, sellers.json, consent debugging.
-- [`30-advanced-decision-playbooks.md`](../references/30-advanced-decision-playbooks.md):
+- [`decision-playbooks.md`](../references/decision-playbooks.md):
   ten hard situations with checks and stop rules.
 
 ## Scripts
@@ -139,6 +135,8 @@ fits your situation.
   readiness checker (Python standard library only).
 - [`deep_audit.py`](../scripts/deep_audit.py): deep
   approval-clone crawler: every page, every small point.
+  The work lives in the `deepaudit` package beside it
+  (site, page, cross-page, and verification phases).
 
 ## Examples
 

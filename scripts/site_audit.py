@@ -7,7 +7,7 @@ ads.txt, viewport meta, and obvious demo content.
 
 This is a starting point, not a verdict. It cannot judge content
 quality, originality, or policy compliance. Always follow it with a
-human audit using references/08-pre-apply-checklist.md.
+human audit using references/pre-apply-checklist.md.
 
 Usage:
     python3 site_audit.py https://example.com
@@ -317,7 +317,7 @@ def main(argv=None):
     warns = findings.count("warn")
     print(f"\nSummary: {fails} blocker(s), {warns} warning(s).")
     if fails:
-        print("Result: DO NOT APPLY YET - fix the blockers, then run the full checklist in references/08-pre-apply-checklist.md.")
+        print("Result: DO NOT APPLY YET - fix the blockers, then run the full checklist in references/pre-apply-checklist.md.")
         return 1
     print("Result: basic checks pass. Continue with the human content and policy audit before applying.")
     return 0

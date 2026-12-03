@@ -48,9 +48,9 @@ Reason in one sentence:
 
 ## Policy checks
 
-- [ ] Prohibited content audit done (`references/03-publisher-policies.md`)
-- [ ] Restricted content audit done (`references/04-publisher-restrictions.md`)
-- [ ] Traffic and placement audit done (`references/05-program-policies-ads-traffic.md`)
+- [ ] Prohibited content audit done (`references/publisher-policies.md`)
+- [ ] Restricted content audit done (`references/publisher-restrictions.md`)
+- [ ] Traffic and placement audit done (`references/program-policies.md`)
 - [ ] Privacy disclosure checked against the live site's real tools
 
 ## Next steps

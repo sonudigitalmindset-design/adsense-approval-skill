@@ -4,7 +4,9 @@ Every check in `scripts/deep_audit.py` and
 `scripts/site_audit.py`, enumerated from the code, with the
 status label of each check and a one-line description of what
 it measures. This catalog matches the scripts as of version
-1.13.0, 3 December 2026. If a listed check is not in the
+2.0.0, 3 December 2026. In 2.0.0 the deep audit moved
+into the `scripts/deepaudit/` package; the checks
+themselves did not change. If a listed check is not in the
 code, it does not belong here. If the code gains a check,
 this catalog must gain it too.
 
@@ -22,7 +24,7 @@ readiness score and the verdict line are computed from
 check outcomes and are not checks. The JSON report mirrors
 check outcomes and adds no new checks.
 `scripts/rejection_decoder.py` is not an audit checker. It
-matches keywords to `references/07-rejection-reasons-and-fixes.md`
+matches keywords to `references/rejection-fixes.md`
 and is excluded from this catalog.
 
 ## Totals
@@ -51,10 +53,10 @@ split, or rename checks to reach any target number.
   on a live Google Help, Search Central, or Publisher
   Policies page, or the ads.txt specification Google
   documents. The source page is listed in
-  `references/11-official-sources.md`.
+  `references/official-sources.md`.
 - REPORTED: the check mirrors a rejection-reason category
   or a pattern widely reported by publishers. See
-  `references/07-rejection-reasons-and-fixes.md`.
+  `references/rejection-fixes.md`.
 - INFERRED: a practice heuristic built by this skill. It
   is a tripwire for human attention, never a Google rule.
   Thresholds in these checks are the skill's own.
@@ -211,7 +213,7 @@ In code order. Each item is one decision point.
 59. [INFERRED] P3 title-template concentration: a warn
     when 40 percent or more of article titles share one
     two-word opening. Part of the P1–P10 fix plan in
-    `references/44-p1-p10-low-value-content-fix-plan.md`.
+    `references/low-value-content-fix-plan.md`.
     Added in v1.13.0.
 60. [INFERRED] P4 tag sprawl: a warn when tag archives in
     the sitemap number at least the article pages found,
@@ -419,6 +421,91 @@ the homepage only.
 
 1. [INFO] Homepage visible word count, rough count.
 
+## What the scripts can only flag
+
+The script finds these. Only a human reading the page can
+judge them.
+
+- Whether flagged review phrases are violations or
+  legitimate discussion. A fitness article that mentions
+  a drug name in a warning is not the same as a page
+  selling it.
+- Whether near-duplicate pages are true duplicates or
+  shared template text around different content.
+- Whether popup and modal markers are harmful
+  interstitials or harmless newsletter boxes.
+- Whether ad density harms the reader on a specific page.
+  The slot count is a number. The experience is a judgement.
+- Whether thin pages are genuinely low value or short
+  pages that fully answer a narrow question.
+- Whether images without alt text are decorative or
+  meaningful.
+- Whether external links are trustworthy. A link that
+  returns 200 can still point at a violating page.
+- Whether the Privacy disclosure wording is accurate for
+  the site's actual data handling. Keyword presence is
+  not legal accuracy.
+- Whether affiliate disclosure wording is visible to a
+  reader. The script finds the words. Only a human can
+  judge whether the disclosure sits near the top of the
+  page or is buried where nobody reads it.
+- Whether affiliate links are qualified with sponsored
+  or nofollow. The script flags pages with neither.
+  A human confirms each paid link carries the right
+  value.
+- Whether a navigation dead end page is a real problem.
+  The script flags pages with no internal outlinks. A
+  landing page may be a dead end on purpose. A post
+  with no related links is a missed chance for readers
+  and crawlers.
+- Whether the consent banner actually renders and works
+  for a new visitor. A marker in HTML is not a working
+  banner.
+- Whether a robots.txt Disallow match is a real block or
+  a parse approximation. The script parses only the
+  User-agent star group. A human reads robots.txt to
+  confirm before changing anything.
+- Whether a redirecting sitemap URL should be updated to
+  its final URL or the redirect is intentional, for
+  example a short URL kept for sharing.
+
+## What no script can check
+
+These decide real reviews, and they live outside any
+crawler's reach.
+
+- Originality. Whether the content is genuinely written,
+  tested, and owned, or copied, spun, or pasted from
+  elsewhere. Plagiarism checking needs comparison against
+  the web, and even then a human must judge the result.
+- Content value. Whether a page fully answers its
+  question, adds experience, and earns its place. Word
+  count is not value.
+- Policy interpretation. Whether content falls under a
+  prohibited or restricted category in context. Keyword
+  lists cannot read context.
+- Traffic quality. Whether visitors are genuine, where
+  they come from, and how they behave. Only Google's own
+  systems and the publisher's analytics can show this.
+- Account history. Previous applications, warnings,
+  limits, and closures on the account and on associated
+  accounts. A crawler sees a site, not an account.
+- Identity and payment truth. Whether the payee is who
+  the documents say, and whether the bank account matches.
+  Verification happens inside Google's systems.
+- Reviewer judgement. The final call is a human decision
+  on the whole site, informed by all of the above. Two
+  reviewers can weigh the same site differently, and no
+  checklist removes that.
+
+No tool can match Google's approval decision 100 percent,
+because the decision includes all of the above. What a
+tool can match is the checkable surface: every page,
+every link, every tag, every file, and every measurable
+signal a reviewer can see from outside the account. For
+the three layers of the review itself, read
+`references/reviewer-signals.md`.
+
 ## Keeping this catalog honest
 
 - When a script gains, loses, or changes a check, update
@@ -432,6 +519,4 @@ the homepage only.
   The total is whatever the code contains, no more.
 - A high count is not a quality claim. A script with 170
   checks and a clean report can still face rejection for
-  reasons no check can see. See
-  `references/31-approval-check-matrix.md` for what no
-  script can check.
+  reasons no check can see.

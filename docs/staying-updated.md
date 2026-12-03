@@ -106,7 +106,7 @@ read something somewhere.
 - Guarantees. "Approval in 7 days", "100 percent
   approval method", and "approved account for sale" are
   all red flags. See
-  `references/07-rejection-reasons-and-fixes.md` for
+  `references/rejection-fixes.md` for
   the honest path after a rejection.
 - Panic headlines about mass bans. Enforcement waves
   happen, but a headline without a Help page link and
@@ -126,7 +126,7 @@ read something somewhere.
 ## Keeping this skill current
 
 This skill records the date each official claim was
-verified in `references/11-official-sources.md`. When a
+verified in `references/official-sources.md`. When a
 recheck finds a different wording, update the reference,
 the source list, and the changelog together. A skill
 that quietly goes stale is worse than no skill, because

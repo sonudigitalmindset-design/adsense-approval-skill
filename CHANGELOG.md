@@ -1,5 +1,43 @@
 # Changelog
 
+## 2.0.0 — 3 December 2026
+
+A restructuring release. File paths changed, so anything
+linking to the old numbered reference names needs the new
+names below. No rule, check, or threshold changed.
+
+- References renamed to plain topic names
+  (`history.md`, `payments.md`, `rejection-fixes.md`, and
+  so on) and merged where topics overlapped: the old
+  terms-and-payments and payments-tax files are now one
+  `payments.md`; the hidden-checks and unpublished-signals
+  files are now one `reviewer-signals.md` with an explicit
+  myths section; the check matrix folded into
+  `docs/check-catalog.md` (its automated-check list
+  duplicated the catalog; its human-decided and
+  uncheckable sections moved there). 44 files became 41,
+  each with one job. The rejection guide now points to
+  the P1–P10 plan instead of restating it, and the
+  verification guide points to `payments.md` for tax and
+  calendar detail instead of repeating it.
+- `scripts/deep_audit.py` split into the
+  `scripts/deepaudit/` package: site checks, page checks,
+  cross-page findings, and verification phases over a
+  shared context, plus state, constants, network, parsing,
+  and text helpers. The entry script keeps the same CLI.
+  Verified byte-identical report output against the old
+  single file on a local fixture site, and identical
+  report/info/flag site counts (81/71/37), so the 170
+  catalog count stands.
+- `SKILL.md` slimmed from 19.6 KB to 9.9 KB: the rules and
+  workflows stay, the per-topic detail moved behind a
+  compact reference index.
+- `requirements.txt` added: it states plainly that the
+  scripts need only the Python 3.8+ standard library.
+- Dead code removed (an unused `http_url` assignment in
+  the site checks). Feature card chip updated to 41
+  references.
+
 ## 1.13.1 — 3 December 2026
 
 - Twelve animated feature cards in `assets/features/`,

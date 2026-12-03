@@ -1,8 +1,13 @@
 # Audit scripts
 
 Two read-only Python checkers. Both use only the Python
-standard library. No dependencies, no installation, no
-account, no writes to the site.
+standard library (see `requirements.txt`: nothing to
+install). No account, no writes to the site. The deep
+audit is a small package: `scripts/deep_audit.py` is the
+command-line entry, and the `scripts/deepaudit/` package
+holds the phases (site checks, page checks, cross-page
+findings, verification) plus the shared state, network,
+and parsing helpers.
 
 ![Terminal preview](../assets/terminal.svg)
 
@@ -54,13 +59,13 @@ and image alt or dimension gaps, plus title-template
 concentration and tag-sprawl checks. P8 (cross-post
 consistency) and P10 (steady publishing before review)
 stay human checks. See
-[`references/44-p1-p10-low-value-content-fix-plan.md`](../references/44-p1-p10-low-value-content-fix-plan.md).
+[`references/low-value-content-fix-plan.md`](../references/low-value-content-fix-plan.md).
 
 The full method, the thresholds, and the limits are in
-[`references/23-approval-clone-audit.md`](../references/23-approval-clone-audit.md).
+[`references/audit-method.md`](../references/audit-method.md).
 The split between automated checks, human-decided flags,
 and checks no script can run is in
-[`references/31-approval-check-matrix.md`](../references/31-approval-check-matrix.md).
+[`docs/check-catalog.md`](../docs/check-catalog.md).
 
 ## Options
 
@@ -123,7 +128,7 @@ compliance in context, traffic quality, or account
 history. A clean report means the machine-checkable
 surface is ready. It never means approval is certain.
 Always follow a clean report with the human audit in
-[`references/08-pre-apply-checklist.md`](../references/08-pre-apply-checklist.md).
+[`references/pre-apply-checklist.md`](../references/pre-apply-checklist.md).
 
 ## Troubleshooting
 
@@ -143,8 +148,8 @@ Always follow a clean report with the human audit in
 ## Next steps
 
 - [How to use this skill](usage.md): the workflows.
-- [`references/32-hidden-deep-approval-checks.md`](../references/32-hidden-deep-approval-checks.md):
+- [`references/reviewer-signals.md`](../references/reviewer-signals.md):
   the confirmed, suggested, and hidden layers of the
   review.
-- [`references/33-unpublished-review-signals.md`](../references/33-unpublished-review-signals.md):
+- [`references/reviewer-signals.md`](../references/reviewer-signals.md):
   the inferred signals, each labelled.

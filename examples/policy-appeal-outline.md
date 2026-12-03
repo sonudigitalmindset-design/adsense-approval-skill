@@ -3,7 +3,7 @@
 A structure for an invalid traffic appeal. Fill it with your own
 facts, dates, and numbers. Do not copy sample wording. Google asks
 for detailed, specific information, and generic text reads as
-generic. See `references/15-policy-center-and-appeals.md` before
+generic. See `references/policy-center-and-appeals.md` before
 submitting. Submit once, carefully.
 
 ## 1. Account identification

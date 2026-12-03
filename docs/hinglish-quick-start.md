@@ -29,9 +29,9 @@ Sabse pehle ye padhein:
    review kaise kaam karta hai, aasan bhaasha me.
 2. [How to use this skill](usage.md): pehli site,
    rejection, aur approved account ke workflows.
-3. `references/02-eligibility-and-application.md`:
+3. `references/eligibility-and-application.md`:
    official eligibility aur application steps.
-4. `references/08-pre-apply-checklist.md`: apply karne
+4. `references/pre-apply-checklist.md`: apply karne
    se pehle ki checklist.
 
 Phir audit scripts chalaiye.
@@ -97,12 +97,12 @@ score samajhna bahut zaroori hai.
    code ko hataayein nahi.
 
 Poori checklist yahan hai:
-`references/08-pre-apply-checklist.md`.
+`references/pre-apply-checklist.md`.
 
 ## Rejection aaye to kya karein
 
 1. Sites page par exact reason aur date note karein.
-2. `references/07-rejection-reasons-and-fixes.md` me
+2. `references/rejection-fixes.md` me
    us reason ka fix plan padhein.
 3. Poori site audit karein. Har kamzor page fix karein,
    sirf do chaar nahi.
@@ -133,7 +133,7 @@ liye [Contributing](contributing.md) padhein.
 - [FAQ](faq.md): chhote, imaandaar jawaab.
 - [Staying updated](staying-updated.md): official
   badlaav par nazar kaise rakhein.
-- `references/37-india-publishers-guide.md`: India ke
+- `references/india-guide.md`: India ke
   publishers ke liye payments, tax, aur consent law.
-- `references/38-wordpress-and-site-kit-setup.md`:
+- `references/wordpress-setup.md`:
   WordPress par code lagane ke practical steps.

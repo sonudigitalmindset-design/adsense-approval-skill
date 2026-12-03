@@ -5,9 +5,9 @@ to bottom. Any item that fails becomes a dated task, not a
 mental note.
 
 Read the reporting method in
-`references/26-advanced-reporting-and-experiments.md` and
+`references/reporting-and-experiments.md` and
 the enforcement ladder in
-`references/24-ad-serving-limits-and-enforcement-levels.md`.
+`references/ad-serving-limits.md`.
 
 ## Policy Center
 
@@ -60,7 +60,7 @@ the enforcement ladder in
 ## Content and trust pages
 
 - New pages published this month meet the quality bar in
-  `references/09-content-quality-guide.md`.
+  `references/content-quality.md`.
 - No thin, copied, or unedited generated page added.
 - About, Contact, and Privacy pages current, and the
   Privacy disclosure still matches the live consent setup.

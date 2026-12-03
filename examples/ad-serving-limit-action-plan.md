@@ -7,9 +7,9 @@ issue. Do not send this plan to Google. It is a working
 log, not an appeal.
 
 Read the method in
-`references/24-ad-serving-limits-and-enforcement-levels.md`
+`references/ad-serving-limits.md`
 and the traffic defense method in
-`references/25-invalid-traffic-defense.md`.
+`references/invalid-traffic.md`.
 
 ## The notice, copied exactly
 

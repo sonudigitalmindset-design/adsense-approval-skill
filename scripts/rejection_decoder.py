@@ -3,7 +3,7 @@
 
 Reads rejection email text from a file (--file) or from stdin, matches
 keywords and phrases to the sections of
-references/07-rejection-reasons-and-fixes.md, and prints the fix
+references/rejection-fixes.md, and prints the fix
 checklist pointers for the best-matching sections.
 
 Honest keyword matching only. The script guesses from wording. It does
@@ -158,7 +158,7 @@ EXAMPLES = [
 NOTE = (
     "NOTE: this is a guess from wording only. The script matched "
     "keywords in the pasted text to the sections of "
-    "references/07-rejection-reasons-and-fixes.md. It does not know "
+    "references/rejection-fixes.md. It does not know "
     "Google's decision. Always read the actual email and the reason "
     "shown on the Sites page in the AdSense account, and follow the "
     "reapply discipline in that file."
@@ -189,7 +189,7 @@ def print_results(results):
         print("The email may use wording this decoder does not know, "
               "or the pasted text may be too short.")
         print("Read the actual email, note the exact reason and date, "
-              "and open references/07-rejection-reasons-and-fixes.md")
+              "and open references/rejection-fixes.md")
         print("to find the matching section by hand. The sections are:")
         for title, _fix, _phrases in SECTIONS:
             print("  - " + title)
@@ -202,7 +202,7 @@ def print_results(results):
         print("  %s (match score %d, matched: %s)"
               % (title, score, ", ".join(hits)))
         print("    Fix: " + fix)
-        print("    See: references/07-rejection-reasons-and-fixes.md, "
+        print("    See: references/rejection-fixes.md, "
               "section \"%s\"" % title)
         print()
     print(NOTE)
