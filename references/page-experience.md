@@ -95,17 +95,17 @@ The audit scripts in `scripts/` are static checks.
 They cannot measure Core Web Vitals. They check the
 nearby signals:
 
-- `deep_audit.py` measures homepage fetch time and
+- `deep-audit.py` measures homepage fetch time and
   warns when it exceeds 3 seconds. That is a practice
   heuristic, not a Google threshold and not an LCP
   measurement.
-- `deep_audit.py` counts images without width and
+- `deep-audit.py` counts images without width and
   height attributes. Missing dimensions are a known
   layout shift cause.
-- `deep_audit.py` flags popup and modal markers.
+- `deep-audit.py` flags popup and modal markers.
   Only a human reading the page can judge whether a
   popup is an intrusive interstitial.
-- `deep_audit.py` checks HTTPS, viewport, and mixed
+- `deep-audit.py` checks HTTPS, viewport, and mixed
   content. These match the secure and mobile questions
   in the page experience guide.
 

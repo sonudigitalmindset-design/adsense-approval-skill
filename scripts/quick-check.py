@@ -11,14 +11,14 @@ deepaudit package's fetching, parsing, constants, and report
 format, so the two scripts can never disagree about slugs,
 markers, or labels. It is a starting point, not a verdict: it
 cannot judge content quality, originality, or policy
-compliance. Follow it with scripts/deep_audit.py and the human
+compliance. Follow it with scripts/deep-audit.py and the human
 checklist in references/pre-apply-checklist.md.
 
 Read-only, Python standard library only.
 
 Usage:
-    python3 scripts/site_audit.py https://example.com
-    python3 scripts/site_audit.py https://example.com --output report.md --json report.json
+    python3 scripts/quick-check.py https://example.com
+    python3 scripts/quick-check.py https://example.com --output report.md --json report.json
 """
 
 import argparse
@@ -270,7 +270,7 @@ def main(argv=None):
     if args.json:
         payload = {
             "site": base,
-            "tool": "site_audit",
+            "tool": "quick-check",
             "summary": dict(state.RESULTS),
             "checks": state.CHECKS,
         }

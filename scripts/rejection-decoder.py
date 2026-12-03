@@ -57,7 +57,8 @@ SECTIONS = [
     ),
     (
         "Policy violation",
-        "Audit the whole site against references 03 and 04, including "
+        "Audit the whole site against references/publisher-policies.md "
+        "and references/publisher-restrictions.md, including "
         "comments, downloads, embeds, and outbound links. Remove or "
         "rewrite the violating content itself.",
         [
@@ -229,7 +230,7 @@ def main(argv=None):
         for i, example in enumerate(EXAMPLES, 1):
             print("  %d. %s" % (i, example))
         print()
-        print("Try one with: python3 rejection_decoder.py --text "
+        print("Try one with: python3 rejection-decoder.py --text "
               "\"<phrase>\"")
         return 0
 

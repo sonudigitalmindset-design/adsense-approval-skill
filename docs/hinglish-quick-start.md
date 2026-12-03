@@ -45,7 +45,7 @@ nahi karte.
 Pehla, chhota checker:
 
 ```bash
-python3 scripts/site_audit.py https://example.com
+python3 scripts/quick-check.py https://example.com
 ```
 
 Ye homepage, robots.txt, ads.txt, trust pages, aur
@@ -55,7 +55,7 @@ karein.
 Dusra, deep audit:
 
 ```bash
-python3 scripts/deep_audit.py https://example.com --output report.md --json report.json
+python3 scripts/deep-audit.py https://example.com --output report.md --json report.json
 ```
 
 Ye sitemap ke har page ko crawl karta hai. Titles,

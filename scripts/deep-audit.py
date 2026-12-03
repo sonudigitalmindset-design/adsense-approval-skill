@@ -8,8 +8,8 @@ page_checks, cross_checks, and verify phases over a shared
 context. This script is the command-line entry point.
 
 Usage:
-    python3 scripts/deep_audit.py https://example.com
-    python3 scripts/deep_audit.py https://example.com --max-pages 100 --output report.md --json report.json
+    python3 scripts/deep-audit.py https://example.com
+    python3 scripts/deep-audit.py https://example.com --max-pages 100 --output report.md --json report.json
 """
 
 import sys

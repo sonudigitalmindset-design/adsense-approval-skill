@@ -101,7 +101,7 @@ of WordPress. Caches and admin views hide the truth.
 4. Open the ads.txt URL and confirm the file loads with
    the line copied from the account. See
    `references/platform-setup.md`.
-5. Run `scripts/site_audit.py` and confirm it finds the
+5. Run `scripts/quick-check.py` and confirm it finds the
    code and the ads.txt file.
 
 ## Caching pitfalls that hide code

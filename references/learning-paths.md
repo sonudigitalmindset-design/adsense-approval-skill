@@ -42,7 +42,7 @@ Be able to:
 - Audit a site page by page and mark each page keep, improve,
   merge, or delete.
 - Write About, Contact, and Privacy pages in your own words.
-- Run `scripts/site_audit.py` and fix every blocker.
+- Run `scripts/quick-check.py` and fix every blocker.
 
 Check: complete the pre-apply checklist with zero blockers and a
 written reason for each item.

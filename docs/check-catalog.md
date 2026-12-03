@@ -1,7 +1,7 @@
 # Check catalog
 
-Every check in `scripts/deep_audit.py` and
-`scripts/site_audit.py`, enumerated from the code, with the
+Every check in `scripts/deep-audit.py` and
+`scripts/quick-check.py`, enumerated from the code, with the
 status label of each check and a one-line description of what
 it measures. This catalog matches the scripts as of version
 2.1.0, 3 December 2026. In 2.1.0 the quick checker was
@@ -23,22 +23,22 @@ derived from the flags and is not a separate check. The
 readiness score and the verdict line are computed from
 check outcomes and are not checks. The JSON report mirrors
 check outcomes and adds no new checks.
-`scripts/rejection_decoder.py` is not an audit checker. It
+`scripts/rejection-decoder.py` is not an audit checker. It
 matches keywords to `references/rejection-fixes.md`
 and is excluded from this catalog.
 
 ## Totals
 
-- `scripts/deep_audit.py`: 60 report checks, 43 information
+- `scripts/deep-audit.py`: 60 report checks, 43 information
   lines, 39 per-page flag types. Total 142.
-- `scripts/site_audit.py`: 28 report checks, 1 information
+- `scripts/quick-check.py`: 28 report checks, 1 information
   line. Total 29.
 - Combined total: 171 check instances across both scripts.
 - Status totals: 16 OFFICIAL, 23 REPORTED, 87 INFERRED,
   45 INFO.
 
 Read the total honestly. It counts check instances, not
-Google rules. `site_audit.py` repeats the quick subset of
+Google rules. `quick-check.py` repeats the quick subset of
 the deep audit on purpose, so unique signals are fewer
 than 171. Most checks are INFERRED practice heuristics or
 INFO lines. Only 16 mirror a published Google rule. No
@@ -63,7 +63,7 @@ split, or rename checks to reach any target number.
 - INFO: the script reports the fact without judging it.
   Information lines never affect the readiness score.
 
-## deep_audit.py: report checks, site level
+## deep-audit.py: report checks, site level
 
 In code order. Each item is one decision point.
 
@@ -136,7 +136,7 @@ In code order. Each item is one decision point.
 28. [INFERRED] Sitemap lastmod stale: a warn when the
     newest lastmod is over 90 days old.
 
-## deep_audit.py: report checks, cross-page
+## deep-audit.py: report checks, cross-page
 
 In code order. Each item is one decision point.
 
@@ -220,7 +220,7 @@ In code order. Each item is one decision point.
     the crawl-visible half of single-use tag sprawl.
     Added in v1.13.0.
 
-## deep_audit.py: information lines
+## deep-audit.py: information lines
 
 In code order. Each item reports a fact without judging
 it. None of these affects the readiness score.
@@ -284,7 +284,7 @@ it. None of these affects the readiness score.
     the per-page flags and are not separate checks.
     Added in v1.13.0.
 
-## deep_audit.py: per-page flag types
+## deep-audit.py: per-page flag types
 
 In code order. Each item is one flag pattern appended to a
 page record. A page line shows FAIL when its flags include
@@ -353,7 +353,7 @@ when it has any other flags, and OK when it has none.
     text: alt outside 3–20 words; read them. Added in
     v1.13.0.
 
-## site_audit.py: report checks
+## quick-check.py: report checks
 
 In code order. This script checks the homepage and a small
 set of common URLs. It is the quick subset of the deep
@@ -419,7 +419,7 @@ the homepage only.
 28. [REPORTED] Trust page Disclaimer: the page must exist
     at a common slug, else a warn.
 
-## site_audit.py: information lines
+## quick-check.py: information lines
 
 1. [INFO] Homepage visible word count, rough count.
 

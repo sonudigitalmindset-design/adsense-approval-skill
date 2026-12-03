@@ -59,10 +59,10 @@
 
   <g class="rise rise4">
     <rect x="240" y="206" width="120" height="30" rx="15" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
-    <text x="300" y="226" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#C2410C">deep_audit.py</text>
+    <text x="300" y="226" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#C2410C">deep-audit.py</text>
   </g>
   <g class="rise rise4">
     <rect x="372" y="206" width="120" height="30" rx="15" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
-    <text x="431" y="226" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#C2410C">site_audit.py</text>
+    <text x="431" y="226" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#C2410C">quick-check.py</text>
   </g>
 </svg>

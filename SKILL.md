@@ -37,8 +37,8 @@ Explain in the language the user writes in.
 
 ## Audit a site before applying
 
-1. Run `scripts/site_audit.py` for the quick verdict, then
-   `scripts/deep_audit.py` for the full machine-checkable
+1. Run `scripts/quick-check.py` for the quick verdict, then
+   `scripts/deep-audit.py` for the full machine-checkable
    surface. Method and thresholds: `references/audit-method.md`.
    Every check, labelled: `docs/check-catalog.md` (171 check
    instances, most of them inferred heuristics or information
@@ -74,7 +74,7 @@ a second account for the same payee.
 ## Fix a rejection and reapply
 
 - Start from the exact reason and date in the account. Match it
-  in `references/rejection-fixes.md`. `scripts/rejection_decoder.py`
+  in `references/rejection-fixes.md`. `scripts/rejection-decoder.py`
   can guess from email wording, but the account reason governs.
 - Low value content is a whole-site judgement. Work the P1–P10
   sequence in `references/low-value-content-fix-plan.md`:

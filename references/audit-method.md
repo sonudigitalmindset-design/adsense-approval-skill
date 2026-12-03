@@ -17,7 +17,7 @@ a JSON report.
 
 ## What the clone covers
 
-The deep audit in `scripts/deep_audit.py` crawls the sitemap and
+The deep audit in `scripts/deep-audit.py` crawls the sitemap and
 checks every page for the small points a reviewer notices:
 
 Site level:
@@ -134,8 +134,8 @@ It never means approval is certain.
 ## How to run it
 
 ```bash
-python3 scripts/deep_audit.py https://example.com
-python3 scripts/deep_audit.py https://example.com --max-pages 100 --max-links 150 --output report.md --json report.json
+python3 scripts/deep-audit.py https://example.com
+python3 scripts/deep-audit.py https://example.com --max-pages 100 --max-links 150 --output report.md --json report.json
 ```
 
 Options:
@@ -176,9 +176,9 @@ It identifies itself in the user agent string.
 
 ## Reviewer simulation workflow
 
-1. Run `scripts/site_audit.py` first for the five-minute surface
+1. Run `scripts/quick-check.py` first for the five-minute surface
    check.
-2. Run `scripts/deep_audit.py` for the full crawl.
+2. Run `scripts/deep-audit.py` for the full crawl.
 3. Fix every FAIL, starting with unreachable pages and missing
    trust pages.
 4. Decide every WARN with a human reading the page. Do not pad

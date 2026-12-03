@@ -11,7 +11,7 @@ report: they are placeholders showing the format.
 - Site:
 - Audit date:
 - Auditor:
-- Script output: `python3 scripts/site_audit.py <site>` (paste or attach)
+- Script output: `python3 scripts/quick-check.py <site>` (paste or attach)
 
 ## Verdict
 

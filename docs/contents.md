@@ -131,9 +131,9 @@ fits your situation.
 
 ## Scripts
 
-- [`site_audit.py`](../scripts/site_audit.py): read-only
+- [`quick-check.py`](../scripts/quick-check.py): read-only
   readiness checker (Python standard library only).
-- [`deep_audit.py`](../scripts/deep_audit.py): deep
+- [`deep-audit.py`](../scripts/deep-audit.py): deep
   approval-clone crawler: every page, every small point.
   The work lives in the `deepaudit` package beside it
   (site, page, cross-page, and verification phases).

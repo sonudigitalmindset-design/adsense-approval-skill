@@ -3,7 +3,7 @@
 Two read-only Python checkers. Both use only the Python
 standard library (see `requirements.txt`: nothing to
 install). No account, no writes to the site. The deep
-audit is a small package: `scripts/deep_audit.py` is the
+audit is a small package: `scripts/deep-audit.py` is the
 command-line entry, and the `scripts/deepaudit/` package
 holds the phases (site checks, page checks, cross-page
 findings, verification) plus the shared state, network,
@@ -16,7 +16,7 @@ and parsing helpers.
 ## Quick checker
 
 ```bash
-python3 scripts/site_audit.py https://example.com
+python3 scripts/quick-check.py https://example.com
 ```
 
 The quick checker runs in under a minute. It checks HTTPS,
@@ -41,7 +41,7 @@ basics are in place. It never means the site is ready.
 ## Deep approval-clone audit
 
 ```bash
-python3 scripts/deep_audit.py https://example.com --output report.md --json report.json
+python3 scripts/deep-audit.py https://example.com --output report.md --json report.json
 ```
 
 The deep audit crawls the sitemap and checks every

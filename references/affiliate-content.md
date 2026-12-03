@@ -101,7 +101,7 @@ second.
 
 ## What the audit script checks
 
-The deep audit in `scripts/deep_audit.py` runs three
+The deep audit in `scripts/deep-audit.py` runs three
 affiliate checks. All three are practice heuristics,
 never Google rules:
 

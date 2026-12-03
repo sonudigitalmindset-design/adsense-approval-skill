@@ -15,8 +15,8 @@ and link checks run in parallel with a small delay per worker,
 and caps limit pages, links, and images.
 
 Usage:
-    python3 scripts/deep_audit.py https://example.com
-    python3 scripts/deep_audit.py https://example.com --max-pages 100 --output report.md --json report.json
+    python3 scripts/deep-audit.py https://example.com
+    python3 scripts/deep-audit.py https://example.com --max-pages 100 --output report.md --json report.json
 """
 
 import argparse
@@ -127,7 +127,7 @@ def main():
             })
         payload = {
             "site": ctx.base,
-            "tool": "deep_audit v2",
+            "tool": "deep-audit",
             "summary": dict(state.RESULTS),
             "score": score,
             "score_note": "Heuristic only. Not a Google score.",

@@ -128,5 +128,5 @@ place while the review runs.
 3. Open robots.txt and the sitemap and confirm they load.
 4. Open the site on a phone and check layout, menus, and consent
    banner.
-5. Run `scripts/site_audit.py` and fix every blocker before
+5. Run `scripts/quick-check.py` and fix every blocker before
    applying.

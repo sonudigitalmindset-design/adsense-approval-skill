@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.0 — 3 December 2026
+
+- The three command scripts renamed to plain hyphenated
+  names: `site_audit.py` → `quick-check.py`,
+  `deep_audit.py` → `deep-audit.py`, and
+  `rejection_decoder.py` → `rejection-decoder.py`. Every
+  mention in SKILL.md, the docs, the references, the
+  catalog headings, the examples, and the README images
+  updated; the JSON `tool` fields now say `quick-check`
+  and `deep-audit`. Internal Python module and function
+  names keep underscores, which is the language's own
+  naming standard (PEP 8) and required for imports.
+  Commands change accordingly, for example:
+  `python3 scripts/quick-check.py https://example.com`.
+  No check, threshold, or message changed.
+
 ## 2.1.0 — 3 December 2026
 
 - `scripts/site_audit.py` rebuilt on the `deepaudit`

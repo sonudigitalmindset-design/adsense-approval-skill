@@ -40,7 +40,7 @@ quality bar each repaired post must meet.
 - Back up the fixed site after the fixes land, and verify the
   backup opens before calling the run done.
 
-`scripts/deep_audit.py` flags the machine-checkable half of this
+`scripts/deep-audit.py` flags the machine-checkable half of this
 plan (P1, P2, P5, P6, P7, P9 per page; P3 and P4 across pages)
 and prints a P1–P10 summary. P8 and P10 stay human and process
 checks.

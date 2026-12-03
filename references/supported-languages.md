@@ -143,7 +143,7 @@ and keep the language consistent within each page.
    cancel a supported site, but ad code must stay off
    those pages.
 3. Check the HTML lang attribute on every template.
-   The deep audit in `scripts/deep_audit.py` checks
+   The deep audit in `scripts/deep-audit.py` checks
    that the attribute exists on each page. It cannot
    judge whether the value matches the content. A human
    must read the page and confirm the match.
