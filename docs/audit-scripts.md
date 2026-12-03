@@ -46,6 +46,16 @@ text, orphan pages, sitemap coverage, trust page depth,
 social and contact signals, and verification of internal
 links, external links, and images.
 
+The report ends with a P1–P10 summary for the
+low-value-content fix plan: pages flagged for possible
+truncation, missing subheadings, under 3 in-article
+internal links, no external citations, no author byline,
+and image alt or dimension gaps, plus title-template
+concentration and tag-sprawl checks. P8 (cross-post
+consistency) and P10 (steady publishing before review)
+stay human checks. See
+[`references/44-p1-p10-low-value-content-fix-plan.md`](../references/44-p1-p10-low-value-content-fix-plan.md).
+
 The full method, the thresholds, and the limits are in
 [`references/23-approval-clone-audit.md`](../references/23-approval-clone-audit.md).
 The split between automated checks, human-decided flags,

@@ -112,6 +112,9 @@ fits your situation.
   fake approval services, account sales, phishing.
 - [`43-admob-guide.md`](../references/43-admob-guide.md):
   AdMob setup, mediation, app-ads.txt, families policy.
+- [`44-p1-p10-low-value-content-fix-plan.md`](../references/44-p1-p10-low-value-content-fix-plan.md):
+  the P1–P10 fix sequence for low-value-content rejections,
+  with detection, fix standards, and live verification.
 
 ## References: advanced
 

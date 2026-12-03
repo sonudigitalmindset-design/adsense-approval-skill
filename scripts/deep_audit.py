@@ -345,6 +345,7 @@ class _PageParser(HTMLParser):
         self.h2_count = 0
         self.images = []
         self.links = []
+        self.article_links = []
         self.canonical = None
         self.ld_json_count = 0
         self.ld_types = []
@@ -408,6 +409,8 @@ class _PageParser(HTMLParser):
             )
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+            if self.content_depth > 0:
+                self.article_links.append(attrs["href"])
             rel = attrs.get("rel", "").lower()
             if "sponsored" in rel:
                 self.sponsored_count += 1
@@ -1059,6 +1062,10 @@ def main():
         record["images"] = len(parser_html.images)
         record["images_no_alt"] = sum(1 for _, alt, _ in parser_html.images if alt is None or alt.strip() == "")
         record["images_no_dims"] = sum(1 for _, _, dims in parser_html.images if not dims)
+        record["images_alt_len"] = sum(
+            1 for _, alt, _ in parser_html.images
+            if alt and alt.strip() and not 3 <= len(alt.split()) <= 20
+        )
         record["canonical"] = parser_html.canonical
         record["robots_meta"] = parser_html.metas.get("robots", "")
         record["x_robots"] = headers.get("x-robots-tag", "")
@@ -1091,6 +1098,19 @@ def main():
         record["mixed"] = len(re.findall(r'''(?:src|href)="http://''', body))
         record["trust_links"] = 0
         record["affiliate_links"] = 0
+        record["external_links_count"] = 0
+        article_internal = set()
+        for href in parser_html.article_links:
+            clean = clean_link(href, page_url)
+            if not clean or not same_origin(clean, netloc):
+                continue
+            if clean.lower().endswith(SKIP_LINK_SUFFIXES):
+                continue
+            if "/feed" in clean.lower() or "wp-admin" in clean.lower():
+                continue
+            if clean.rstrip("/") != page_url.rstrip("/"):
+                article_internal.add(clean)
+        record["article_internal_links"] = len(article_internal)
         outlink_map[page_url] = set()
         for href in parser_html.links:
             clean = clean_link(href, page_url)
@@ -1108,6 +1128,7 @@ def main():
                     outlink_map[page_url].add(clean)
             else:
                 external_links.add(clean)
+                record["external_links_count"] += 1
                 host = urlparse(clean).netloc.lower()
                 if any(marker in host for marker in AFFILIATE_DOMAINS):
                     record["affiliate_links"] += 1
@@ -1187,6 +1208,36 @@ def main():
                 flags.append("affiliate links without disclosure wording (review manually)")
             if record["sponsored"] == 0 and record["nofollow"] == 0:
                 flags.append("affiliate links with no sponsored or nofollow qualification (review manually)")
+        # P1-P10 low-value-content fix-plan flags (references/44).
+        # Practice heuristics from a field fix run, never Google rules.
+        # An "article page" here is a heuristic: 300+ content words,
+        # not the homepage, not a category/tag/author archive.
+        content_words = record["article_words"] or record["words"]
+        page_path = urlparse(page_url).path.lower()
+        is_article = (
+            content_words >= 300
+            and page_url.rstrip("/") != base.rstrip("/")
+            and "/category/" not in page_path
+            and "/tag/" not in page_path
+            and "/author/" not in page_path
+        )
+        record["is_article"] = is_article
+        if is_article:
+            body_text = (article_text or text).strip()
+            if body_text and (body_text[-1].isalnum() or body_text[-1] in ",;:"):
+                flags.append("P1: article text may be truncated (ends without sentence punctuation, read the ending)")
+            if record["h2"] == 0:
+                flags.append("P2: no H2 subheadings on a long article")
+            if record["article_internal_links"] < 3:
+                flags.append(f"P5: only {record['article_internal_links']} in-article internal links (fix standard is 3+)")
+            if record["external_links_count"] == 0:
+                flags.append("P6: no external citation links (review claims manually)")
+            if not record["author"]:
+                flags.append("P7: no author byline signal")
+        if record["images_no_dims"]:
+            flags.append(f"P9: {record['images_no_dims']} images without width/height")
+        if record["images_alt_len"]:
+            flags.append(f"P9: {record['images_alt_len']} images with very short or long alt text (read them)")
         flag_text = ("; ".join(flags)) if flags else "clean"
         mark = "FAIL" if any(f in flag_text for f in ("no title", "no H1", "thin (", "placeholder")) else ("WARN" if flags else "OK")
         print(f"[{mark}] {page_url} | {record['words']} words | article {record['article_words']} | H1:{record['h1']} | alt-missing:{record['images_no_alt']} | {flag_text}")
@@ -1310,6 +1361,56 @@ def main():
     no_author = [r for r in ok_pages if not r["author"]]
     if no_author:
         info(f"{len(no_author)} pages show no author or byline signal in markup.")
+
+    # P3 title-template concentration: a site whose articles nearly
+    # all open with the same two title words reads as one repeated
+    # template. Heuristic only; the fix is varied formats over time,
+    # never retitling history in bulk. See references/44.
+    article_pages = [r for r in ok_pages if r.get("is_article")]
+    if len(article_pages) >= 5:
+        def title_prefix(title):
+            words = re.findall(r"[a-z]+", title.lower())
+            return " ".join(words[:2]) if len(words) >= 2 else ""
+        prefixes = Counter(p for p in (title_prefix(r.get("title", ""))
+                                        for r in article_pages) if p)
+        if prefixes:
+            top_prefix, top_count = prefixes.most_common(1)[0]
+            share = top_count / len(article_pages)
+            if share >= 0.4:
+                report("warn", f"P3: {top_count} of {len(article_pages)} article titles open with '{top_prefix}' ({share:.0%}). Heavy title-template concentration is a low-value-content risk signal. The fix is varied formats on a steady schedule from now on, not bulk retitling. See references/44-p1-p10-low-value-content-fix-plan.md.")
+            else:
+                info(f"P3: most common article title opening is '{top_prefix}' on {top_count} of {len(article_pages)} articles ({share:.0%}), below the 40% template-concentration heuristic.")
+
+    # P4 taxonomy hygiene from sitemap membership: tag archives that
+    # rival the article count signal tag sprawl (many single-use
+    # tags). True single-use counts need a CMS export; this is the
+    # crawl-visible half. See references/44.
+    cat_archives = [u for u in sitemap_urls if "/category/" in urlparse(u).path.lower()]
+    tag_archives = [u for u in sitemap_urls if "/tag/" in urlparse(u).path.lower()]
+    info(f"P4: sitemap lists {len(cat_archives)} category archives and {len(tag_archives)} tag archives against {len(article_pages)} article pages found in the crawl.")
+    if article_pages and len(tag_archives) >= len(article_pages):
+        report("warn", f"P4: {len(tag_archives)} tag archives in the sitemap rival the {len(article_pages)} article pages. That pattern usually means many single-use tags. Merge single-use tags into kept topics, delete empty terms, and noindex tag archives. Confirm true single-use counts from a CMS export. See references/44-p1-p10-low-value-content-fix-plan.md.")
+
+    # P1-P10 summary: pages flagged per fix-plan point, so the
+    # audit output feeds the fix batches directly. P8 (figure and
+    # claim consistency) and P10 (steady publishing before review)
+    # are human and process checks no crawl can settle.
+    print()
+    print("P1-P10 fix-plan summary (references/44; heuristics, not Google rules):")
+    for point, label in (
+        ("P1", "possible truncated articles"),
+        ("P2", "long articles with no H2 subheadings"),
+        ("P5", "articles with under 3 in-article internal links"),
+        ("P6", "articles with no external citation links"),
+        ("P7", "articles with no author byline signal"),
+        ("P9", "pages with image alt or dimension gaps"),
+    ):
+        flagged = [r for r in ok_pages
+                   if any(f.startswith(point + ":") for f in r["flags"])]
+        print(f"      {point}: {len(flagged)} pages flagged — {label}.")
+        for r in flagged[:10]:
+            print(f"            {r['url']}")
+    info("P8 (figure and claim consistency across posts) and P10 (2-3 weeks of steady varied publishing before requesting review) are human and process checks. Work them from references/44-p1-p10-low-value-content-fix-plan.md.")
 
     # Sitemap hygiene cross-checks: redirects, robots blocks, and
     # noindex membership. Heuristic only, never Google rules.

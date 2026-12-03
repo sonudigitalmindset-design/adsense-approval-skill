@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.13.0 — 3 December 2026
+
+- New `references/44-p1-p10-low-value-content-fix-plan.md`:
+  the P1–P10 fix sequence for "Low value content"
+  rejections, field-tested in a five-site repair run.
+  P1 restore truncated posts, P2 subheadings on long
+  posts, P3 break the repetitive template with varied
+  steady publishing, P4 split mega-categories and merge
+  single-use tags, P5 three in-body internal links per
+  post, P6 official-source citations verified live (or
+  soften the claim), P7 settled visible authorship,
+  P8 cross-post figure and claim consistency, P9 image
+  alt text and dimensions, P10 two to three weeks of
+  steady publishing before requesting review. Every
+  numeric standard is labelled a measurable practice
+  standard, never a Google rule. The plan carries the
+  batch method (audit read-only, recount from the full
+  list, per-post standard written before editing,
+  progress written after every post, live verification
+  per batch, fresh backup after fixes) and the hard
+  rules: no backdating, no invented authors or
+  citations, no comments posing as readers.
+- `scripts/deep_audit.py` gains the machine-checkable
+  half of the plan: seven per-page flag types (P1
+  possible truncation, P2 no H2 on a long article, P5
+  under 3 in-article internal links with nav and footer
+  links excluded, P6 no external citation links, P7 no
+  author byline signal, P9 missing width/height, P9
+  alt text outside 3–20 words), two cross-page report
+  checks (P3 title-template concentration at 40
+  percent, P4 tag archives rivalling article pages),
+  two information lines (P4 taxonomy counts, the
+  P8/P10 human-check note), and a P1–P10 summary
+  section counting flagged pages per point. P8 and P10
+  remain human and process checks, stated in the
+  output. Smoke-tested live; the P1 flag is a
+  read-the-ending tripwire, not a verdict.
+- `docs/check-catalog.md` recounted from the code:
+  170 check instances (deep audit 60 report checks, 43
+  information lines, 39 per-page flag types; site audit
+  28), split 16 OFFICIAL, 22 REPORTED, 87 INFERRED,
+  45 INFO. The P1–P10 summary counts are derived from
+  the flags and are not counted as checks.
+- `SKILL.md` routes low-value-content work through the
+  P1–P10 plan with the P7 → P6 → P4 → P8 → P9 fix
+  order; `docs/contents.md` lists the new reference.
+
 ## 1.12.0 — 18 November 2026
 
 - New `docs/check-catalog.md`: every check in

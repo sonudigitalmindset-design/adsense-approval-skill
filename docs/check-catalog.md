@@ -4,7 +4,7 @@ Every check in `scripts/deep_audit.py` and
 `scripts/site_audit.py`, enumerated from the code, with the
 status label of each check and a one-line description of what
 it measures. This catalog matches the scripts as of version
-1.12.0, 18 November 2026. If a listed check is not in the
+1.13.0, 3 December 2026. If a listed check is not in the
 code, it does not belong here. If the code gains a check,
 this catalog must gain it too.
 
@@ -27,18 +27,18 @@ and is excluded from this catalog.
 
 ## Totals
 
-- `scripts/deep_audit.py`: 58 report checks, 41 information
-  lines, 32 per-page flag types. Total 131.
+- `scripts/deep_audit.py`: 60 report checks, 43 information
+  lines, 39 per-page flag types. Total 142.
 - `scripts/site_audit.py`: 27 report checks, 1 information
   line. Total 28.
-- Combined total: 159 check instances across both scripts.
-- Status totals: 16 OFFICIAL, 22 REPORTED, 78 INFERRED,
-  43 INFO.
+- Combined total: 170 check instances across both scripts.
+- Status totals: 16 OFFICIAL, 22 REPORTED, 87 INFERRED,
+  45 INFO.
 
 Read the total honestly. It counts check instances, not
 Google rules. `site_audit.py` repeats the quick subset of
 the deep audit on purpose, so unique signals are fewer
-than 159. Most checks are INFERRED practice heuristics or
+than 170. Most checks are INFERRED practice heuristics or
 INFO lines. Only 16 mirror a published Google rule. No
 count of checks, however large, matches Google's decision,
 because the decision includes judgement, account history,
@@ -208,6 +208,15 @@ In code order. Each item is one decision point.
 58. [INFERRED] Canonical targets broken: a warn listing
     probed same-origin canonical targets that do not
     return 200, capped at 50. Added in v1.11.0.
+59. [INFERRED] P3 title-template concentration: a warn
+    when 40 percent or more of article titles share one
+    two-word opening. Part of the P1–P10 fix plan in
+    `references/44-p1-p10-low-value-content-fix-plan.md`.
+    Added in v1.13.0.
+60. [INFERRED] P4 tag sprawl: a warn when tag archives in
+    the sitemap number at least the article pages found,
+    the crawl-visible half of single-use tag sprawl.
+    Added in v1.13.0.
 
 ## deep_audit.py: information lines
 
@@ -263,6 +272,15 @@ it. None of these affects the readiness score.
 39. [INFO] Average internal outlinks per page.
 40. [INFO] External links that could not be verified.
 41. [INFO] Images that could not be verified.
+42. [INFO] P4 taxonomy counts: category and tag archive
+    counts in the sitemap against article pages found.
+    Added in v1.13.0.
+43. [INFO] P8 and P10 are human and process checks: a
+    closing note in the P1–P10 summary naming the two
+    fix-plan points no crawl can settle. The per-point
+    flagged-page counts in that summary are derived from
+    the per-page flags and are not separate checks.
+    Added in v1.13.0.
 
 ## deep_audit.py: per-page flag types
 
@@ -314,6 +332,24 @@ when it has any other flags, and OK when it has none.
     wording.
 32. [INFERRED] Affiliate links with no sponsored or
     nofollow qualification.
+33. [INFERRED] P1 possible truncation: article text ends
+    without sentence punctuation; read the ending. An
+    article page here means 300+ content words and not a
+    homepage or archive. Added in v1.13.0.
+34. [INFERRED] P2 no H2 subheadings on a long article.
+    Added in v1.13.0.
+35. [INFERRED] P5 in-article internal links under 3: the
+    count is shown; nav and footer links do not count.
+    Added in v1.13.0.
+36. [INFERRED] P6 no external citation links: review
+    claims manually. Added in v1.13.0.
+37. [INFERRED] P7 no author byline signal on an article
+    page. Added in v1.13.0.
+38. [INFERRED] P9 images without width/height: the count
+    is shown. Added in v1.13.0.
+39. [INFERRED] P9 images with very short or long alt
+    text: alt outside 3–20 words; read them. Added in
+    v1.13.0.
 
 ## site_audit.py: report checks
 
@@ -394,7 +430,7 @@ the homepage only.
 - Never count a check twice under two names. Never split
   one decision into several entries to raise the total.
   The total is whatever the code contains, no more.
-- A high count is not a quality claim. A script with 159
+- A high count is not a quality claim. A script with 170
   checks and a clean report can still face rejection for
   reasons no check can see. See
   `references/31-approval-check-matrix.md` for what no
