@@ -40,7 +40,7 @@ Explain in the language the user writes in.
 1. Run `scripts/site_audit.py` for the quick verdict, then
    `scripts/deep_audit.py` for the full machine-checkable
    surface. Method and thresholds: `references/audit-method.md`.
-   Every check, labelled: `docs/check-catalog.md` (170 check
+   Every check, labelled: `docs/check-catalog.md` (171 check
    instances, most of them inferred heuristics or information
    lines, not Google rules; never pad or rename checks to reach
    a number). No script matches Google's decision 100 percent.

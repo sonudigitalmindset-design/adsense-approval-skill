@@ -26,7 +26,14 @@ markers, consent platform markers, the HTTP to HTTPS
 redirect, 404 behaviour, robots.txt depth including the
 AdSense crawler and the sitemap line, ads.txt line
 validation, sitemap presence, and the five trust pages:
-About, Contact, Privacy, Terms, and Disclaimer.
+About, Contact, Privacy, Terms, and Disclaimer. Sitemap
+and trust probes run in parallel (`--workers`), and
+`--output` / `--json` write the same report to a file.
+
+It is built on the same `deepaudit` package as the deep
+audit — same fetching, parsing, slug lists, markers, and
+report format — so the quick and deep reports can never
+disagree about the basics.
 
 Use it for a first look. A clean quick check means the
 basics are in place. It never means the site is ready.

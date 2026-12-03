@@ -14,10 +14,16 @@ USER_AGENT = (
 )
 
 TRUST_SLUGS = {
-    "about": ["/about/", "/about-us/", "/about"],
-    "contact": ["/contact/", "/contact-us/", "/contact"],
-    "privacy": ["/privacy-policy/", "/privacy/", "/privacy-policy"],
-    "terms": ["/terms-and-conditions/", "/terms/", "/terms-of-service/"],
+    "about": ["/about/", "/about-us/", "/about", "/about-us"],
+    "contact": ["/contact/", "/contact-us/", "/contact", "/contact-us"],
+    "privacy": ["/privacy-policy/", "/privacy/", "/privacy-policy", "/privacy"],
+    "terms": [
+        "/terms-and-conditions/",
+        "/terms/",
+        "/terms-of-service/",
+        "/terms-and-conditions",
+        "/terms-of-service",
+    ],
     "disclaimer": ["/disclaimer/", "/disclaimer"],
 }
 

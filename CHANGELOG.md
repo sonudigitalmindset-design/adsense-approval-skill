@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.1.0 — 3 December 2026
+
+- `scripts/site_audit.py` rebuilt on the `deepaudit`
+  package instead of carrying its own copies of fetching,
+  parsing, slug lists, and markers. The two scripts now
+  share one core, so they cannot disagree about trust
+  slugs or demo markers. Trust-page and sitemap probes
+  run in parallel, the report has Homepage / Site files /
+  Trust pages sections and counts passes in the summary,
+  and `--output` / `--json` match the deep audit. The
+  homepage word count now excludes script and style text.
+- One constants list for both scripts: the trust slug
+  lists merged into their union, and the demo-marker list
+  unified with the deep audit's placeholder list. That
+  adds one catalogued check ("default post"), so the
+  honest total moves from 170 to 171 (16 OFFICIAL,
+  23 REPORTED, 87 INFERRED, 45 INFO). Catalog, SKILL.md,
+  README, and the feature card updated.
+- Verified on a local fixture site: every check line
+  identical to the old quick checker (same blockers,
+  warnings, and messages), and the deep audit's report
+  unchanged by the slug union.
+
 ## 2.0.0 — 3 December 2026
 
 A restructuring release. File paths changed, so anything

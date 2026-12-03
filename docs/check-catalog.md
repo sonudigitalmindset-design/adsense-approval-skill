@@ -4,9 +4,9 @@ Every check in `scripts/deep_audit.py` and
 `scripts/site_audit.py`, enumerated from the code, with the
 status label of each check and a one-line description of what
 it measures. This catalog matches the scripts as of version
-2.0.0, 3 December 2026. In 2.0.0 the deep audit moved
-into the `scripts/deepaudit/` package; the checks
-themselves did not change. If a listed check is not in the
+2.1.0, 3 December 2026. In 2.1.0 the quick checker was
+rebuilt on the same `deepaudit` package and the demo
+marker list unified, adding one catalogued check. If a listed check is not in the
 code, it does not belong here. If the code gains a check,
 this catalog must gain it too.
 
@@ -31,16 +31,16 @@ and is excluded from this catalog.
 
 - `scripts/deep_audit.py`: 60 report checks, 43 information
   lines, 39 per-page flag types. Total 142.
-- `scripts/site_audit.py`: 27 report checks, 1 information
-  line. Total 28.
-- Combined total: 170 check instances across both scripts.
-- Status totals: 16 OFFICIAL, 22 REPORTED, 87 INFERRED,
+- `scripts/site_audit.py`: 28 report checks, 1 information
+  line. Total 29.
+- Combined total: 171 check instances across both scripts.
+- Status totals: 16 OFFICIAL, 23 REPORTED, 87 INFERRED,
   45 INFO.
 
 Read the total honestly. It counts check instances, not
 Google rules. `site_audit.py` repeats the quick subset of
 the deep audit on purpose, so unique signals are fewer
-than 170. Most checks are INFERRED practice heuristics or
+than 171. Most checks are INFERRED practice heuristics or
 INFO lines. Only 16 mirror a published Google rule. No
 count of checks, however large, matches Google's decision,
 because the decision includes judgement, account history,
@@ -377,44 +377,46 @@ the homepage only.
    found.
 8. [INFERRED] Favicon: a warn when no favicon link is
    found.
-9. [REPORTED] Demo marker "hello world": a warn when
+9. [REPORTED] Demo marker "lorem ipsum": a warn when
    found on the homepage.
-10. [REPORTED] Demo marker "just another wordpress
-    site": a warn when found on the homepage.
+10. [REPORTED] Demo marker "hello world": a warn when
+    found on the homepage.
 11. [REPORTED] Demo marker "sample page": a warn when
     found on the homepage.
-12. [REPORTED] Demo marker "lorem ipsum": a warn when
-    found on the homepage.
-13. [REPORTED] Demo marker "coming soon": a warn when
-    found on the homepage.
-14. [REPORTED] Demo marker "under construction": a warn
+12. [REPORTED] Demo marker "just another wordpress": a
+    warn when found on the homepage.
+13. [REPORTED] Demo marker "under construction": a warn
     when found on the homepage.
-15. [OFFICIAL] Consent platform markers: a warn when no
+14. [REPORTED] Demo marker "coming soon": a warn when
+    found on the homepage.
+15. [REPORTED] Demo marker "default post": a warn when
+    found on the homepage.
+16. [OFFICIAL] Consent platform markers: a warn when no
     consent marker is found on the homepage.
-16. [INFERRED] 404 behaviour: a warn when a nonsense URL
+17. [INFERRED] 404 behaviour: a warn when a nonsense URL
     does not return 404.
-17. [OFFICIAL] robots.txt root block: a fail when
+18. [OFFICIAL] robots.txt root block: a fail when
     robots.txt disallows all crawling.
-18. [OFFICIAL] Mediapartners-Google block: a fail when
+19. [OFFICIAL] Mediapartners-Google block: a fail when
     robots.txt blocks the AdSense crawler.
-19. [INFERRED] robots.txt names a sitemap: a warn when no
+20. [INFERRED] robots.txt names a sitemap: a warn when no
     Sitemap line is present.
-20. [INFERRED] robots.txt reachable: a warn when
+21. [INFERRED] robots.txt reachable: a warn when
     robots.txt returns 404 or cannot be verified.
-21. [INFERRED] Sitemap found: a warn when no common
+22. [INFERRED] Sitemap found: a warn when no common
     sitemap URL returns 200.
-22. [OFFICIAL] ads.txt Google line: the Google line must
+23. [OFFICIAL] ads.txt Google line: the Google line must
     be well formed with a 16-digit publisher ID, a DIRECT
     relationship, and the certification ID.
-23. [REPORTED] Trust page About: the page must exist at a
+24. [REPORTED] Trust page About: the page must exist at a
     common slug, else a fail.
-24. [REPORTED] Trust page Contact: the page must exist at
+25. [REPORTED] Trust page Contact: the page must exist at
     a common slug, else a fail.
-25. [REPORTED] Trust page Privacy: the page must exist at
+26. [REPORTED] Trust page Privacy: the page must exist at
     a common slug, else a fail.
-26. [REPORTED] Trust page Terms: the page must exist at a
+27. [REPORTED] Trust page Terms: the page must exist at a
     common slug, else a warn.
-27. [REPORTED] Trust page Disclaimer: the page must exist
+28. [REPORTED] Trust page Disclaimer: the page must exist
     at a common slug, else a warn.
 
 ## site_audit.py: information lines
@@ -517,6 +519,6 @@ the three layers of the review itself, read
 - Never count a check twice under two names. Never split
   one decision into several entries to raise the total.
   The total is whatever the code contains, no more.
-- A high count is not a quality claim. A script with 170
+- A high count is not a quality claim. A script with 171
   checks and a clean report can still face rejection for
   reasons no check can see.
