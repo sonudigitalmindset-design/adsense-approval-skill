@@ -233,12 +233,24 @@ def run(ctx):
     else:
         info("No noindexed page is listed in the sitemap.")
 
+    ctx.sitemap_dead = [r for r in ctx.page_records
+                        if r["url"].rstrip("/") in sitemap_norm
+                        and isinstance(r.get("status"), int)
+                        and r["status"] >= 400]
+    if ctx.sitemap_dead:
+        report("warn", f"{len(ctx.sitemap_dead)} sitemap {'URL returns' if len(ctx.sitemap_dead) == 1 else 'URLs return'} an HTTP error. A sitemap that lists dead pages sends crawlers and reviewers to missing content. Regenerate the sitemap or restore the pages.")
+        for r in ctx.sitemap_dead[:20]:
+            print(f"      HTTP {r['status']}: {r['url']}")
+    else:
+        info("No sitemap URL returns an HTTP error.")
+
     # Open Graph and Twitter completeness: information only, counts
     # only. Share preview signals, never a fail or a warn.
     ctx.missing_og_title = [r for r in ctx.ok_pages if not r["og_title"]]
     ctx.missing_og_desc = [r for r in ctx.ok_pages if not r["og_description"]]
+    ctx.missing_og_image = [r for r in ctx.ok_pages if not r["og_image"]]
     ctx.missing_twitter = [r for r in ctx.ok_pages if not r["twitter_card"]]
-    info(f"Open Graph and Twitter completeness: {len(ctx.missing_og_title)} of {len(ctx.ok_pages)} pages lack og:title, {len(ctx.missing_og_desc)} lack og:description, {len(ctx.missing_twitter)} lack twitter:card. Share preview signals only, never a review rule.")
+    info(f"Open Graph and Twitter completeness: {len(ctx.missing_og_title)} of {len(ctx.ok_pages)} pages lack og:title, {len(ctx.missing_og_desc)} lack og:description, {len(ctx.missing_og_image)} lack og:image, {len(ctx.missing_twitter)} lack twitter:card. Share preview signals only, never a review rule.")
 
     # Deep trust and completeness signals
     print()

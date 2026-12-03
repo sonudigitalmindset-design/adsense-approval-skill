@@ -113,6 +113,10 @@ fits your situation.
 - [`low-value-content-fix-plan.md`](../references/low-value-content-fix-plan.md):
   the P1–P10 fix sequence for low-value-content rejections,
   with detection, fix standards, and live verification.
+- [`images-and-media.md`](../references/images-and-media.md):
+  image licensing, relevance, alt text, size, and embeds.
+- [`site-migration.md`](../references/site-migration.md):
+  moving host or domain without breaking a review.
 
 ## References: advanced
 
@@ -150,3 +154,5 @@ fits your situation.
   dated log and action plan for an ad serving limit.
 - [`advanced-monthly-review-checklist.md`](../examples/advanced-monthly-review-checklist.md):
   monthly review for an approved account.
+- [`low-value-content-recovery-example.md`](../examples/low-value-content-recovery-example.md):
+  fictional worked example of the P1–P10 recovery, end to end.

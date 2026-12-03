@@ -40,7 +40,7 @@ Explain in the language the user writes in.
 1. Run `scripts/quick-check.py` for the quick verdict, then
    `scripts/deep-audit.py` for the full machine-checkable
    surface. Method and thresholds: `references/audit-method.md`.
-   Every check, labelled: `docs/check-catalog.md` (171 check
+   Every check, labelled: `docs/check-catalog.md` (172 check
    instances, most of them inferred heuristics or information
    lines, not Google rules; never pad or rename checks to reach
    a number). No script matches Google's decision 100 percent.
@@ -85,6 +85,7 @@ a second account for the same payee.
   dimensions, then 2–3 weeks of steady publishing before
   requesting review. Fix in the order P7 → P6 → P4 → P8 → P9
   with P3 and P10 underneath, verify each batch live, and say
+  (worked example: `examples/low-value-content-recovery-example.md`)
   plainly that the numeric standards are practice standards, not
   Google rules. The deep audit flags the machine-checkable
   points and prints a P1–P10 summary; P8 and P10 stay human.
@@ -147,6 +148,8 @@ Review and audits:
 - `references/affiliate-content.md` — thin affiliation, link qualification, disclosure.
 - `references/eeat-and-author-trust.md` — E-E-A-T is a Search framework, not an approval rule.
 - `references/ai-content.md` — official AI stance, scaled content abuse, safe workflow.
+- `references/images-and-media.md` — licensing, relevance, alt text, size, embeds.
+- `references/site-migration.md` — moving host or domain without breaking a review.
 
 Advanced:
 
@@ -165,7 +168,10 @@ Examples: `examples/audit-report-template.md`,
 `examples/privacy-policy-outline.md` (adapt, never copy
 unchanged), `examples/policy-appeal-outline.md`,
 `examples/ad-serving-limit-action-plan.md`,
-`examples/advanced-monthly-review-checklist.md`.
+`examples/advanced-monthly-review-checklist.md`,
+`examples/low-value-content-recovery-example.md` (fictional
+worked example of the P1–P10 recovery; method illustration,
+not a promise).
 
 ## Websites
 

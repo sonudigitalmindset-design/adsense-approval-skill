@@ -4,9 +4,8 @@ Every check in `scripts/deep-audit.py` and
 `scripts/quick-check.py`, enumerated from the code, with the
 status label of each check and a one-line description of what
 it measures. This catalog matches the scripts as of version
-2.1.0, 3 December 2026. In 2.1.0 the quick checker was
-rebuilt on the same `deepaudit` package and the demo
-marker list unified, adding one catalogued check. If a listed check is not in the
+2.3.0, 3 December 2026. In 2.3.0 the deep audit gained
+a dead-sitemap-URL check and an og:image count. If a listed check is not in the
 code, it does not belong here. If the code gains a check,
 this catalog must gain it too.
 
@@ -29,18 +28,18 @@ and is excluded from this catalog.
 
 ## Totals
 
-- `scripts/deep-audit.py`: 60 report checks, 43 information
-  lines, 39 per-page flag types. Total 142.
+- `scripts/deep-audit.py`: 61 report checks, 43 information
+  lines, 39 per-page flag types. Total 143.
 - `scripts/quick-check.py`: 28 report checks, 1 information
   line. Total 29.
-- Combined total: 171 check instances across both scripts.
-- Status totals: 16 OFFICIAL, 23 REPORTED, 87 INFERRED,
+- Combined total: 172 check instances across both scripts.
+- Status totals: 16 OFFICIAL, 23 REPORTED, 88 INFERRED,
   45 INFO.
 
 Read the total honestly. It counts check instances, not
 Google rules. `quick-check.py` repeats the quick subset of
 the deep audit on purpose, so unique signals are fewer
-than 171. Most checks are INFERRED practice heuristics or
+than 172. Most checks are INFERRED practice heuristics or
 INFO lines. Only 16 mirror a published Google rule. No
 count of checks, however large, matches Google's decision,
 because the decision includes judgement, account history,
@@ -179,43 +178,46 @@ In code order. Each item is one decision point.
 45. [INFERRED] Noindex in sitemap: a warn listing
     noindexed pages still listed in the sitemap. Added in
     v1.11.0.
-46. [INFERRED] Duplicate H1 texts: a warn when the same
+46. [INFERRED] Dead sitemap URLs: a warn listing sitemap
+    URLs that return an HTTP error (4xx or 5xx) when
+    crawled. Added in v2.3.0.
+47. [INFERRED] Duplicate H1 texts: a warn when the same
     H1 text repeats across pages.
-47. [INFERRED] Shared canonical URLs: a warn when one
+48. [INFERRED] Shared canonical URLs: a warn when one
     canonical URL is shared by more than one page.
-48. [INFERRED] Orphan pages: a warn for sitemap pages
+49. [INFERRED] Orphan pages: a warn for sitemap pages
     receiving no internal link from any crawled page.
-49. [INFERRED] Thin archives: a warn for category or tag
+50. [INFERRED] Thin archives: a warn for category or tag
     pages with under 50 article words.
-50. [OFFICIAL] Homepage meta noindex: a fail when the
+51. [OFFICIAL] Homepage meta noindex: a fail when the
     homepage carries meta noindex.
-51. [INFERRED] Thin trust pages: a warn for trust pages
+52. [INFERRED] Thin trust pages: a warn for trust pages
     under 100 words.
-52. [INFERRED] Navigation dead ends: a warn for crawled
+53. [INFERRED] Navigation dead ends: a warn for crawled
     pages linking to no other internal page.
-53. [INFERRED] Near-duplicate pairs: a warn for page pairs
+54. [INFERRED] Near-duplicate pairs: a warn for page pairs
     sharing over 75 percent article text by shingle
     similarity.
-54. [REPORTED] Internal links broken: a fail listing
+55. [REPORTED] Internal links broken: a fail listing
     verified internal links that do not return 200,
     capped at 250 by default.
-55. [INFERRED] External links broken: a warn listing
+56. [INFERRED] External links broken: a warn listing
     verified external links that look broken, capped at
     80 by default.
-56. [INFERRED] Images broken: a warn listing verified
+57. [INFERRED] Images broken: a warn listing verified
     same-origin images that do not load, capped at 100 by
     default.
-57. [INFERRED] Images over 1 MB: a warn listing verified
+58. [INFERRED] Images over 1 MB: a warn listing verified
     images larger than 1 MB.
-58. [INFERRED] Canonical targets broken: a warn listing
+59. [INFERRED] Canonical targets broken: a warn listing
     probed same-origin canonical targets that do not
     return 200, capped at 50. Added in v1.11.0.
-59. [INFERRED] P3 title-template concentration: a warn
+60. [INFERRED] P3 title-template concentration: a warn
     when 40 percent or more of article titles share one
     two-word opening. Part of the P1–P10 fix plan in
     `references/low-value-content-fix-plan.md`.
     Added in v1.13.0.
-60. [INFERRED] P4 tag sprawl: a warn when tag archives in
+61. [INFERRED] P4 tag sprawl: a warn when tag archives in
     the sitemap number at least the article pages found,
     the crawl-visible half of single-use tag sprawl.
     Added in v1.13.0.
@@ -254,8 +256,9 @@ it. None of these affects the readiness score.
 22. [INFO] Pages with no time element.
 23. [INFO] Pages with no author or byline signal.
 24. [INFO] Open Graph and Twitter completeness counts:
-    pages missing og:title, og:description, or
-    twitter:card. Added in v1.11.0.
+    pages missing og:title, og:description, og:image, or
+    twitter:card. Added in v1.11.0; og:image count added
+    in v2.3.0.
 25. [INFO] Discovered internal URLs not in the sitemap.
 26. [INFO] Total links carrying rel=sponsored.
 27. [INFO] Median page length and shortest page.
@@ -315,8 +318,8 @@ when it has any other flags, and OK when it has none.
 20. [INFERRED] No charset meta.
 21. [INFERRED] No og:image.
 22. [INFERRED] No canonical.
-23. [INFERRED] Mixed-content refs: the count of http://
-    src or href values is shown.
+23. [INFERRED] Mixed-content refs: on https pages, the
+    count of http:// src or href values is shown.
 24. [INFERRED] Ad slots: 6 or more slots, check
     ad-to-content balance.
 25. [INFERRED] Popup or modal markers: the count is
@@ -519,6 +522,6 @@ the three layers of the review itself, read
 - Never count a check twice under two names. Never split
   one decision into several entries to raise the total.
   The total is whatever the code contains, no more.
-- A high count is not a quality claim. A script with 171
+- A high count is not a quality claim. A script with 172
   checks and a clean report can still face rejection for
   reasons no check can see.

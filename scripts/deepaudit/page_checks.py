@@ -152,6 +152,7 @@ def run(ctx):
         record["images"] = len(parser_html.images)
         record["images_no_alt"] = sum(1 for _, alt, _ in parser_html.images if alt is None or alt.strip() == "")
         record["images_no_dims"] = sum(1 for _, _, dims in parser_html.images if not dims)
+
         record["images_alt_len"] = sum(
             1 for _, alt, _ in parser_html.images
             if alt and alt.strip() and not 3 <= len(alt.split()) <= 20
@@ -185,7 +186,10 @@ def run(ctx):
         record["nofollow"] = parser_html.nofollow_count
         record["updated_signal"] = parser_html.updated_signal
         record["site_verification"] = "google-site-verification" in parser_html.metas
-        record["mixed"] = len(re.findall(r'''(?:src|href)="http://''', body))
+        record["mixed"] = (
+            len(re.findall(r'''(?:src|href)="http://''', body))
+            if final_url.lower().startswith("https://") else 0
+        )
         record["trust_links"] = 0
         record["affiliate_links"] = 0
         record["external_links_count"] = 0

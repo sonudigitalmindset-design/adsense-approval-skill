@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-orange" alt="License: MIT"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.2.0-orange" alt="Version 2.2.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.3.0-orange" alt="Version 2.3.0"></a>
   <img src="https://img.shields.io/badge/python-3.8%2B-blue" alt="Python 3.8+">
   <img src="https://img.shields.io/badge/verified-18%20Nov%202026-green" alt="Verified against live official pages: 18 November 2026">
 </p>
@@ -26,7 +26,7 @@
 <table>
   <tr>
     <td width="50%"><img src="assets/features/learn-the-rules.svg" alt="Learn the Rules: AdSense rules from 2003 to today, official rules, practice, and myths kept apart" width="100%"></td>
-    <td width="50%"><img src="assets/features/audit-before-applying.svg" alt="Audit Before Applying: two read-only scripts, 171 catalogued checks" width="100%"></td>
+    <td width="50%"><img src="assets/features/audit-before-applying.svg" alt="Audit Before Applying: two read-only scripts, 172 catalogued checks" width="100%"></td>
   </tr>
   <tr>
     <td width="50%"><img src="assets/features/p1-p10-fix-plan.svg" alt="P1-P10 Fix Plan: the low-value-content repair sequence, detect, fix, and verify live" width="100%"></td>

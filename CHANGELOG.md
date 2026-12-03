@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.3.0 — 3 December 2026
+
+- New deep-audit check: sitemap URLs that return an HTTP
+  error (4xx/5xx) when crawled are listed as dead sitemap
+  URLs, beside the existing redirect, robots-block, and
+  noindex sitemap checks. The Open Graph completeness
+  line now also counts pages missing og:image. The
+  mixed-content flag now counts http:// references only
+  on https pages, where they are actually mixed content.
+  Catalog total 171 → 172 (16 OFFICIAL, 23 REPORTED,
+  88 INFERRED, 45 INFO).
+- Two new references from field fix work:
+  `references/images-and-media.md` (licensing, watermarked
+  previews, relevance, alt text, size and format, embeds)
+  and `references/site-migration.md` (host moves, domain
+  changes, URL changes, staging noindex traps, ads.txt
+  continuity). Reference count 41 → 43.
+- New worked example:
+  `examples/low-value-content-recovery-example.md` — a
+  fictional low-value-content rejection worked through
+  the P1–P10 sequence end to end, labelled as an
+  illustration of method, not a promise.
+- Verified on a local fixture site with a planted dead
+  sitemap URL: the new check fires exactly once for the
+  404 URL, and the og:image count reports correctly.
+
 ## 2.2.0 — 3 December 2026
 
 - The three command scripts renamed to plain hyphenated

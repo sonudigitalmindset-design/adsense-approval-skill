@@ -55,7 +55,7 @@
   <text class="rise rise1" x="240" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1C1917">Audit Before Applying</text>
   <line class="bar" x1="242" y1="128" x2="462" y2="128" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
   <text class="rise rise2" x="240" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#57534E">Two read-only scripts crawl the whole site.</text>
-  <text class="rise rise3" x="240" y="188" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#57534E">171 catalogued checks, honestly labelled.</text>
+  <text class="rise rise3" x="240" y="188" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#57534E">172 catalogued checks, honestly labelled.</text>
 
   <g class="rise rise4">
     <rect x="240" y="206" width="120" height="30" rx="15" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5"/>
